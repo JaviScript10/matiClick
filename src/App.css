@@ -1,0 +1,530 @@
+body {
+  margin: 0;
+  font-family: 'Arial Rounded MT Bold', sans-serif;
+  background: linear-gradient(135deg, #a1c4fd, #c2e9fb);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 20px;
+  
+  /* ⭐ OPTIMIZACIONES CRÍTICAS PARA ANDROID WEBVIEW */
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: rgba(0,0,0,0);
+  touch-action: manipulation;
+}
+
+.screen {
+  background: #f0f4ff;
+  border-radius: 20px;
+  padding: 20px;
+  width: 100%;
+  max-width: 500px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.1);
+  text-align: center;
+  
+  /* ⭐ MEJORAS PARA TOUCH */
+  position: relative;
+  overflow: hidden;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  padding: 10px 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  margin-bottom: 20px;
+  max-width: 300px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.header img {
+  width: 40px;
+  height: 40px;
+  margin-right: 10px;
+}
+
+.header h1 {
+  font-size: 24px;
+  margin: 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.button {
+  background: white;
+  border-radius: 12px;
+  padding: 15px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  font-weight: bold;
+  font-size: 14px;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.2s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  
+  /* ⭐ OPTIMIZACIONES CRÍTICAS PARA TOUCH */
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgba(0,0,0,0);
+  -webkit-user-select: none;
+  user-select: none;
+  
+  /* ⭐ ÁREA DE CLICK MÍNIMA RECOMENDADA (44px) */
+  min-height: 44px;
+  min-width: 44px;
+  
+  /* ⭐ PREVENIR PROBLEMAS DE DOBLE TAP */
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  
+  /* ⭐ MEJORAR RENDIMIENTO EN ANIMACIONES */
+  will-change: transform;
+  backface-visibility: hidden;
+  
+  /* ⭐ ASEGURAR QUE SEA CLICKEABLE */
+  pointer-events: auto;
+}
+
+.button img {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  margin-bottom: 10px;
+  
+  /* ⭐ PREVENIR DRAG DE IMÁGENES EN ANDROID */
+  -webkit-user-drag: none;
+  -khtml-user-drag: none;
+  -moz-user-drag: none;
+  -o-user-drag: none;
+  pointer-events: none; /* La imagen no debe interceptar clicks */
+}
+
+.button span {
+  font-weight: bold;
+  pointer-events: none; /* El texto no debe interceptar clicks */
+}
+
+/* ⭐ HOVER STATES MEJORADOS PARA TOUCH DEVICES */
+.button:hover,
+.button:active,
+.button:focus {
+  transform: scale(1.05);
+  background: #ffecb3;
+  outline: none;
+}
+
+/* ⭐ FEEDBACK VISUAL PARA TOUCH */
+.button:active {
+  transform: scale(0.98);
+  transition: transform 0.1s;
+}
+
+/* ========== ESTILOS MEJORADOS PARA CONTACTOS ========== */
+.contact-card {
+  background: white;
+  border-radius: 12px;
+  padding: 12px;
+  margin: 10px 0;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  display: flex;
+  align-items: center;
+  width: 100%;
+  
+  /* ⭐ OPTIMIZACIONES PARA TOUCH */
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgba(0,0,0,0);
+}
+
+.contact-image-container {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin-right: 12px;
+  background: #e0e0e0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.contact-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  
+  /* ⭐ PREVENIR DRAG DE IMÁGENES */
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+.contact-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #4CAF50;
+  color: white;
+  font-size: 24px;
+  font-weight: bold;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.contact-info {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  pointer-events: none; /* No interceptar clicks */
+}
+
+.contact-name {
+  font-weight: bold;
+  margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+}
+
+.contact-phone {
+  color: #666;
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+}
+
+.contact-buttons {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.contact-buttons button {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 8px; /* ⭐ Área de click más grande */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  /* ⭐ OPTIMIZACIONES CRÍTICAS PARA TOUCH */
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgba(0,0,0,0);
+  -webkit-user-select: none;
+  user-select: none;
+  
+  /* ⭐ ÁREA MÍNIMA DE CLICK */
+  min-height: 44px;
+  min-width: 44px;
+  
+  /* ⭐ FEEDBACK VISUAL */
+  transition: transform 0.1s, opacity 0.1s;
+  border-radius: 8px;
+}
+
+.contact-buttons button:active {
+  transform: scale(0.95);
+  opacity: 0.7;
+}
+
+.call-btn { 
+  color: #25D366; 
+  background: rgba(37, 211, 102, 0.1);
+}
+
+.whatsapp-btn {
+  background: #25D366;
+  border-radius: 50%;
+  width: 44px; /* ⭐ Tamaño mínimo recomendado */
+  height: 44px;
+  padding: 8px;
+}
+
+.whatsapp-btn:active {
+  background: #128C7E;
+}
+
+.whatsapp-icon {
+  width: 34px;
+  height: 34px;
+
+  pointer-events: none;
+}
+
+.edit-btn { 
+  color: #FFA500; 
+  background: rgba(255, 165, 0, 0.1);
+}
+
+.delete-btn { 
+  color: #FF0000; 
+  background: rgba(255, 0, 0, 0.1);
+}
+
+/* ========== FIN ESTILOS CONTACTOS ========== */
+
+.story-card {
+  background: white;
+  border-radius: 12px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  position: relative;
+  
+  /* ⭐ OPTIMIZACIONES PARA TOUCH */
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgba(0,0,0,0);
+}
+
+.story-card img {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  margin-bottom: 5px;
+  cursor: pointer;
+  
+  /* ⭐ OPTIMIZACIONES PARA TOUCH */
+  touch-action: manipulation;
+  -webkit-user-drag: none;
+  pointer-events: auto; /* La imagen debe ser clickeable */
+  
+  /* ⭐ ÁREA MÍNIMA DE CLICK */
+  min-height: 44px;
+  min-width: 44px;
+  padding: 10px; /* Aumentar área clickeable */
+  box-sizing: content-box;
+}
+
+.story-card img:active {
+  transform: scale(0.95);
+  opacity: 0.7;
+}
+
+.story-buttons {
+  margin-top: 5px;
+  display: flex;
+  gap: 8px;
+}
+
+.story-buttons button {
+  margin: 0;
+  background: #FF7043;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  padding: 8px 12px;
+  cursor: pointer;
+  
+  /* ⭐ OPTIMIZACIONES PARA TOUCH */
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgba(0,0,0,0);
+  -webkit-user-select: none;
+  user-select: none;
+  min-height: 44px;
+  min-width: 44px;
+  
+  transition: transform 0.1s, background 0.1s;
+}
+
+.story-buttons button:active {
+  transform: scale(0.95);
+  background: #f4511e;
+}
+
+.volver {
+  margin-top: 20px;
+  padding: 12px 24px; /* ⭐ Área más grande */
+  font-weight: bold;
+  background: #FF7043;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  
+  /* ⭐ OPTIMIZACIONES CRÍTICAS PARA TOUCH */
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgba(0,0,0,0);
+  -webkit-user-select: none;
+  user-select: none;
+  
+  /* ⭐ ÁREA MÍNIMA DE CLICK */
+  min-height: 44px;
+  min-width: 120px;
+  
+  /* ⭐ FEEDBACK VISUAL */
+  transition: transform 0.1s, background 0.1s;
+}
+
+.volver:hover,
+.volver:active {
+  background: #f4511e;
+  transform: scale(0.98);
+}
+
+.about-card {
+  background: white;
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.about-card img {
+  width: 60px;
+  margin-bottom: 10px;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+.about-card h2 {
+  color: #0288d1;
+  margin-bottom: 10px;
+}
+
+.link-button {
+  display: inline-block;
+  margin: 10px;
+  padding: 12px 20px; /* ⭐ Área más grande */
+  background: #0288d1;
+  color: white;
+  border-radius: 8px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  
+  /* ⭐ OPTIMIZACIONES PARA TOUCH */
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgba(0,0,0,0);
+  -webkit-user-select: none;
+  user-select: none;
+  min-height: 44px;
+  transition: transform 0.1s, background 0.1s;
+}
+
+.link-button:active {
+  transform: scale(0.98);
+  background: #0277bd;
+}
+
+label {
+  display: block;
+  margin: 10px 0;
+  font-weight: bold;
+  color: #333;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+input[type="range"] {
+  width: 100%;
+  height: 44px; /* ⭐ Área táctil más grande */
+  
+  /* ⭐ OPTIMIZACIONES PARA TOUCH */
+  touch-action: manipulation;
+  -webkit-appearance: none;
+  appearance: none;
+  background: #ddd;
+  border-radius: 22px;
+  outline: none;
+}
+
+/* ⭐ ESTILOS MEJORADOS PARA RANGE SLIDER EN ANDROID */
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 30px;
+  width: 30px;
+  border-radius: 50%;
+  background: #FF7043;
+  cursor: pointer;
+  border: 2px solid #fff;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+input[type="range"]::-moz-range-thumb {
+  height: 30px;
+  width: 30px;
+  border-radius: 50%;
+  background: #FF7043;
+  cursor: pointer;
+  border: 2px solid #fff;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+/* ⭐ ESTILOS ESPECÍFICOS PARA PANTALLAS TÁCTILES */
+@media (hover: none) and (pointer: coarse) {
+  /* Dispositivos táctiles sin hover */
+  .button:hover {
+    transform: none;
+    background: white;
+  }
+  
+  .button:active {
+    transform: scale(0.95);
+    background: #ffecb3;
+  }
+  
+  /* Aumentar áreas de click en móviles */
+  .button {
+    padding: 20px 15px;
+    min-height: 60px;
+  }
+  
+  .contact-buttons button {
+    min-height: 48px;
+    min-width: 48px;
+  }
+  
+  .volver {
+    padding: 16px 32px;
+    min-height: 48px;
+  }
+}
+
+/* ⭐ PREVENIR ZOOM ACCIDENTAL EN INPUTS */
+input, select, textarea {
+  font-size: 16px; /* Previene zoom en iOS */
+}
+
+/* ⭐ MEJORAS GENERALES DE RENDIMIENTO */
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ⭐ DEBUGGING TEMPORAL - REMOVER EN PRODUCCIÓN */
+/* 
+.debug-touch * {
+  border: 1px solid red !important;
+}
+
+.debug-touch .button {
+  background: rgba(0,255,0,0.3) !important;
+}
+*/
